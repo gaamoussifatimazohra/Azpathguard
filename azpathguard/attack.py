@@ -2,6 +2,7 @@
 
 TECHNIQUES = {
     "T1133": ("External Remote Services", "Initial Access"),
+    "T1552": ("Unsecured Credentials", "Credential Access"),
     "T1552.005": ("Unsecured Credentials: Cloud Instance Metadata API", "Credential Access"),
     "T1078.004": ("Valid Accounts: Cloud Accounts", "Privilege Escalation"),
     "T1098.003": ("Account Manipulation: Additional Cloud Roles", "Privilege Escalation"),
@@ -37,6 +38,9 @@ def technique_for_edge(edge, target_node):
         return "T1098.003"      # attribution à soi-même d'un rôle plus puissant
     if kind == "can_read_secrets":
         return "T1555.006"      # lecture des secrets du Key Vault
+    if kind == "holds_credential":
+        # utilisation d'un identifiant trouvé dans le coffre pour accéder à l'actif suivant
+        return "T1530" if target_node.get("type") == "storage" else "T1552"
     if kind == "public_access":
         return "T1530"          # lecture directe d'un stockage public
     if kind == "contains":      # l'action finale dépend de l'actif atteint

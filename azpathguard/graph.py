@@ -205,6 +205,13 @@ def build_graph(resources):
             if addr in identity_of:
                 G.add_edge(identity_of[addr], kv.address, type="can_read_secrets")
 
+    # 8b. Secrets du Key Vault dont la valeur donne accès à un autre actif
+    for secret in (r for r in resources if r.type == "azurerm_key_vault_secret"):
+        for kv in linked(secret, "key_vault_id", "azurerm_key_vault"):
+            for target in (a for a in secret.refs.get("value", []) if a in G and a != kv):
+                G.add_edge(kv, target, type="holds_credential",
+                           secret=secret.values.get("name"))
+
     # 9. Stockage public
     for cont in (r for r in resources if r.type == "azurerm_storage_container"):
         if cont.values.get("container_access_type") in ("blob", "container"):
