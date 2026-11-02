@@ -5,6 +5,7 @@ import sys
 import networkx as nx
 
 from azpathguard.parser import load_plan
+from azpathguard.roles import custom_role_can_assign, custom_role_is_broad
 
 INTERNET = "internet"
 CANDIDATE_PORTS = [22, 3389, 445, 5985, 80, 443]
@@ -182,12 +183,21 @@ def build_graph(resources):
             G.add_edge(vm.address, node_id, type="has_identity")
             identity_of[vm.address] = node_id
 
-    # 7. Attributions de rôles
+        # 7. Attributions de rôles (rôles prédéfinis ou personnalisés)
     for ra in (r for r in resources if r.type == "azurerm_role_assignment"):
         role = ra.values.get("role_definition_name")
+        edge_type = "has_role"
+        custom = linked(ra, "role_definition_id", "azurerm_role_definition")
+        if custom:                                   # rôle personnalisé : on lit ses permissions
+            role_res = by[custom[0]]
+            role = role_res.values.get("name") or role_res.name
+            if custom_role_can_assign(role_res):
+                edge_type = "can_assign_roles"       # peut s'attribuer n'importe quel rôle
+            elif not custom_role_is_broad(role_res):
+                continue                             # rôle limité : aucun chemin vers les données
         for vm_addr in (a for a in ra.refs.get("principal_id", []) if a in identity_of):
             for target in (a for a in ra.refs.get("scope", []) if a in G):
-                G.add_edge(identity_of[vm_addr], target, type="has_role", role=role)
+                G.add_edge(identity_of[vm_addr], target, type=edge_type, role=role)
 
     # 8. Accès aux secrets du Key Vault
     for kv in (r for r in resources if r.type == "azurerm_key_vault"):

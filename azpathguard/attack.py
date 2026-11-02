@@ -4,6 +4,7 @@ TECHNIQUES = {
     "T1133": ("External Remote Services", "Initial Access"),
     "T1552.005": ("Unsecured Credentials: Cloud Instance Metadata API", "Credential Access"),
     "T1078.004": ("Valid Accounts: Cloud Accounts", "Privilege Escalation"),
+    "T1098.003": ("Account Manipulation: Additional Cloud Roles", "Privilege Escalation"),
     "T1555.006": ("Credentials from Password Stores: Cloud Secrets Management Stores",
                   "Credential Access"),
     "T1530": ("Data from Cloud Storage", "Collection"),
@@ -32,6 +33,8 @@ def technique_for_edge(edge, target_node):
         return "T1552.005"      # vol du jeton d'identité via le service de métadonnées
     if kind == "has_role":
         return "T1078.004"      # utilisation du jeton comme compte cloud valide
+    if kind == "can_assign_roles":
+        return "T1098.003"      # attribution à soi-même d'un rôle plus puissant
     if kind == "can_read_secrets":
         return "T1555.006"      # lecture des secrets du Key Vault
     if kind == "public_access":

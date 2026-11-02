@@ -10,11 +10,12 @@ from azpathguard.parser import load_plan
 
 # Arêtes qu'un attaquant peut emprunter (in_subnet et protected_by sont structurelles)
 TRAVERSABLE = {"exposes", "public_access", "has_identity", "has_role",
-               "can_read_secrets", "contains", "lateral_network"}
+               "can_read_secrets", "contains", "lateral_network", "can_assign_roles"}
 
 ROLE_PRIVILEGE = {"Owner": 10, "User Access Administrator": 9, "Contributor": 8, "Reader": 2}
 EDGE_PRIVILEGE = {"exposes": 3, "has_identity": 3, "public_access": 6,
-                  "can_read_secrets": 7, "contains": 0, "lateral_network": 3}
+                  "can_read_secrets": 7, "contains": 0, "lateral_network": 3,
+                  "can_assign_roles": 10}
 MAX_HOPS = 6
 
 
@@ -68,7 +69,7 @@ def _traversal_graph(G):
 def _detail(edge):
     if edge["type"] in ("exposes", "lateral_network"):
         return f"ports {edge['ports']}"
-    if edge["type"] == "has_role":
+    if edge["type"] in ("has_role", "can_assign_roles"):
         return f"role {edge.get('role')}"
     if edge["type"] == "public_access":
         return f"conteneur {edge.get('container')}"
