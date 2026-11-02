@@ -7,6 +7,10 @@ TECHNIQUES = {
     "T1555.006": ("Credentials from Password Stores: Cloud Secrets Management Stores",
                   "Credential Access"),
     "T1530": ("Data from Cloud Storage", "Collection"),
+    "T1021": ("Remote Services", "Lateral Movement"),
+    "T1021.001": ("Remote Services: Remote Desktop Protocol", "Lateral Movement"),
+    "T1021.004": ("Remote Services: SSH", "Lateral Movement"),
+    "T1021.006": ("Remote Services: Windows Remote Management", "Lateral Movement"),
 }
 
 
@@ -15,6 +19,15 @@ def technique_for_edge(edge, target_node):
     kind = edge["type"]
     if kind == "exposes":
         return "T1133"          # service d'administration exposé (SSH)
+    if kind == "lateral_network":
+        ports = edge.get("ports", [])
+        if 22 in ports:
+            return "T1021.004"  # rebond en SSH
+        if 3389 in ports:
+            return "T1021.001"  # rebond en bureau à distance
+        if 5985 in ports:
+            return "T1021.006"  # rebond en WinRM
+        return "T1021"
     if kind == "has_identity":
         return "T1552.005"      # vol du jeton d'identité via le service de métadonnées
     if kind == "has_role":

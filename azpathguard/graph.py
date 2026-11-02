@@ -1,4 +1,5 @@
 """Construction du graphe d'attaque à partir des ressources du plan."""
+import ipaddress
 import sys
 
 import networkx as nx
@@ -8,6 +9,13 @@ from azpathguard.parser import load_plan
 INTERNET = "internet"
 CANDIDATE_PORTS = [22, 3389, 445, 5985, 80, 443]
 INTERNET_SOURCES = {"*", "0.0.0.0/0", "internet", "any"}
+VNET_SOURCES = {"*", "virtualnetwork", "any"}
+
+# Ports d'administration utilisés pour rebondir d'une VM à l'autre
+ADMIN_PORTS = {
+    "azurerm_linux_virtual_machine": [22],
+    "azurerm_windows_virtual_machine": [3389, 5985],
+}
 
 NODE_TYPES = {
     "azurerm_resource_group": "resource_group",
@@ -26,6 +34,21 @@ def _from_internet(rule):
     return any(s and s.lower() in INTERNET_SOURCES for s in sources)
 
 
+def _from_network(rule, src_networks):
+    """Vrai si la règle concerne le trafic venant d'un des réseaux donnés."""
+    sources = [rule.get("source_address_prefix")] + list(rule.get("source_address_prefixes") or [])
+    for source in filter(None, sources):
+        if source.lower() in VNET_SOURCES:
+            return True
+        try:
+            net = ipaddress.ip_network(source, strict=False)
+        except ValueError:
+            continue
+        if any(n.version == net.version and n.subnet_of(net) for n in src_networks):
+            return True
+    return False
+
+
 def _port_matches(rule, port):
     ranges = [rule.get("destination_port_range")] + list(rule.get("destination_port_ranges") or [])
     for r in filter(None, ranges):
@@ -40,24 +63,46 @@ def _port_matches(rule, port):
     return False
 
 
-def internet_open_ports(rules):
-    """Ports sensibles joignables depuis Internet.
+def _open_ports(rules, ports, source_matches, default_allow):
+    """Azure évalue les règles par priorité : la première qui correspond décide.
 
-    Azure évalue les règles par priorité : la première qui correspond décide.
-    Sans règle correspondante, le trafic est refusé (DenyAllInBound par défaut).
+    Sans règle correspondante, c'est la règle par défaut qui s'applique.
     """
     inbound = sorted(
         (r for r in rules if r.get("direction") == "Inbound"),
         key=lambda r: r.get("priority", 65000),
     )
-    open_ports = []
-    for port in CANDIDATE_PORTS:
+    result = []
+    for port in ports:
+        decision = default_allow
         for rule in inbound:
-            if _from_internet(rule) and _port_matches(rule, port):
-                if rule.get("access") == "Allow":
-                    open_ports.append(port)
+            if source_matches(rule) and _port_matches(rule, port):
+                decision = rule.get("access") == "Allow"
                 break
-    return open_ports
+        if decision:
+            result.append(port)
+    return result
+
+
+def internet_open_ports(rules):
+    """Ports joignables depuis Internet (par défaut : DenyAllInBound)."""
+    return _open_ports(rules, CANDIDATE_PORTS, _from_internet, default_allow=False)
+
+
+def vnet_open_ports(rules, src_networks, ports):
+    """Ports joignables depuis un réseau interne (par défaut : AllowVnetInBound)."""
+    return _open_ports(rules, ports, lambda r: _from_network(r, src_networks),
+                       default_allow=True)
+
+
+def _subnet_networks(subnet):
+    nets = []
+    for prefix in subnet.values.get("address_prefixes") or []:
+        try:
+            nets.append(ipaddress.ip_network(prefix, strict=False))
+        except ValueError:
+            pass
+    return nets
 
 
 def build_graph(resources):
@@ -109,6 +154,23 @@ def build_graph(resources):
             ports = internet_open_ports(by[nsg].values.get("security_rule") or [])
             if ports:
                 G.add_edge(INTERNET, vm_addr, type="exposes", ports=ports, via=nsg)
+
+    # 5b. Mouvement latéral d'une VM à l'autre, à l'intérieur du réseau virtuel
+    for src in vms:
+        src_subnet = vm_subnet.get(src.address)
+        if not src_subnet:
+            continue
+        src_nets = _subnet_networks(by[src_subnet])
+        for dst in vms:
+            dst_subnet = vm_subnet.get(dst.address)
+            if dst.address == src.address or not dst_subnet:
+                continue
+            nsg = subnet_nsg.get(dst_subnet)
+            rules = (by[nsg].values.get("security_rule") or []) if nsg else []
+            ports = vnet_open_ports(rules, src_nets, ADMIN_PORTS[dst.type])
+            if ports:
+                G.add_edge(src.address, dst.address, type="lateral_network",
+                           ports=ports, via=nsg)
 
     # 6. Identités managées
     identity_of = {}
