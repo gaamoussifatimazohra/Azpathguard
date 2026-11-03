@@ -1,0 +1,49 @@
+name: AzPathGuard
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Plan analysé par la CI. Pour l'instant : plan d'exemple.
+  # Plus tard : le vrai plan produit par `terraform show -json`.
+  PLAN: tests/fixtures/plan_advanced.json
+
+jobs:
+  tests:
+    name: Tests unitaires
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  attack-paths:
+    name: Analyse des chemins d'attaque
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Installer Graphviz (pour le schéma PNG)
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+      - name: Analyser le plan (échoue si chemin HIGH ou CRITICAL depuis Internet)
+        run: python -m azpathguard "$PLAN" --fail-on HIGH --entry internet --report out/graph
+      - name: Publier le rapport et le schéma
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: azpathguard-report
+          path: out/
