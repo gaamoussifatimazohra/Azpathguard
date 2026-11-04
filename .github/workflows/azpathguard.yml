@@ -9,9 +9,9 @@ permissions:
   contents: read
 
 env:
-  # Plan analysé par la CI. Pour l'instant : plan d'exemple.
-  # Plus tard : le vrai plan produit par `terraform show -json`.
-  PLAN: tests/fixtures/plan_advanced.json
+  # Plan analysé par la CI. Plus tard : le vrai plan produit par `terraform show -json`.
+  PLAN: tests/fixtures/plan_hardened.json
+  PLAN_VULNERABLE: tests/fixtures/plan_advanced.json
 
 jobs:
   tests:
@@ -41,9 +41,32 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y graphviz
       - name: Analyser le plan (échoue si chemin HIGH ou CRITICAL depuis Internet)
         run: python -m azpathguard "$PLAN" --fail-on HIGH --entry internet --report out/graph
+      - name: Tableau avant/après dans le résumé de l'exécution
+        if: always()
+        run: |
+          echo "### Avant / après durcissement" >> "$GITHUB_STEP_SUMMARY"
+          python -m azpathguard.compare "$PLAN_VULNERABLE" "$PLAN" >> "$GITHUB_STEP_SUMMARY"
       - name: Publier le rapport et le schéma
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: azpathguard-report
           path: out/
+
+  gate-blocks-vulnerable:
+    name: Le garde-fou bloque le plan vulnérable
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Le plan vulnérable doit être refusé (code de sortie 1)
+        run: |
+          code=0
+          python -m azpathguard "$PLAN_VULNERABLE" --fail-on HIGH --entry internet || code=$?
+          echo "Code de sortie : $code"
+          test "$code" -eq 1
