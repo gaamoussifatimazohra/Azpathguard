@@ -212,10 +212,12 @@ def build_graph(resources):
                 G.add_edge(kv, target, type="holds_credential",
                            secret=secret.values.get("name"))
 
-    # 9. Stockage public
+          # 9. Stockage public
     for cont in (r for r in resources if r.type == "azurerm_storage_container"):
         if cont.values.get("container_access_type") in ("blob", "container"):
-            for st in linked(cont, "storage_account_name", "azurerm_storage_account"):
+            storages = (linked(cont, "storage_account_name", "azurerm_storage_account")
+                        + linked(cont, "storage_account_id", "azurerm_storage_account"))
+            for st in dict.fromkeys(storages):   # accepte les deux attributs, sans doublon
                 if by[st].values.get("allow_nested_items_to_be_public"):
                     G.add_edge(INTERNET, st, type="public_access",
                                container=cont.values.get("name"))

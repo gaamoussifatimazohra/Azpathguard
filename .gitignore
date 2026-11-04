@@ -6,3 +6,5 @@ terraform.tfvars
 .venv/
 __pycache__/
 *.pyc
+
+terraform/plan*.json

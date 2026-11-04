@@ -1,5 +1,6 @@
 """Lecture d'un plan Terraform JSON (terraform show -json)."""
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -46,6 +47,10 @@ def _walk_planned(module):
         resources.extend(_walk_planned(child))
     return resources
 
+def _config_address(address):
+    """'type.nom[0]' (planned_values) devient 'type.nom' (section configuration)."""
+    return re.sub(r"\[[^\]]*\]$", "", address)
+
 
 def parse_plan(plan):
     """Transforme le dictionnaire JSON du plan en liste de Resource."""
@@ -71,7 +76,7 @@ def parse_plan(plan):
                 type=res["type"],
                 name=res["name"],
                 values=res.get("values", {}),
-                refs=config_refs.get(res["address"], {}),
+                                          refs=config_refs.get(_config_address(res["address"]), {}),
             )
         )
     return resources
