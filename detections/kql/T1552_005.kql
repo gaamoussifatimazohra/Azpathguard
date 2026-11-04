@@ -1,0 +1,11 @@
+// AzPathGuard T1552.005 - Identité managée utilisée depuis une adresse inhabituelle
+let known_ips = AADManagedIdentitySignInLogs
+    | where TimeGenerated between (ago(14d) .. ago(1h))
+    | where ServicePrincipalName has_any ("vm-app")
+    | distinct IPAddress;
+AADManagedIdentitySignInLogs
+| where TimeGenerated > ago(1h)
+| where ServicePrincipalName has_any ("vm-app")
+| where ResultType == "0"
+| where IPAddress !in (known_ips)
+| project TimeGenerated, ServicePrincipalName, ServicePrincipalId, IPAddress, ResourceDisplayName

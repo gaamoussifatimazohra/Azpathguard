@@ -1,0 +1,10 @@
+// AzPathGuard T1555.006 - Lecture de secrets dans le Key Vault
+let allowed_callers = dynamic([]);   // identifiants d'objet autorisés à lire les secrets
+AzureDiagnostics
+| where TimeGenerated > ago(1h)
+| where ResourceProvider == "MICROSOFT.KEYVAULT" and ResourceType == "VAULTS"
+| where Resource has_any ("kv-azpg-adv123")
+| where OperationName in ("SecretGet", "SecretList")
+| where ResultType == "Success"
+| where identity_claim_oid_g !in (allowed_callers)
+| project TimeGenerated, Resource, OperationName, CallerIPAddress, identity_claim_oid_g, requestUri_s
