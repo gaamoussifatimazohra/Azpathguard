@@ -1,0 +1,509 @@
+{
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "values": {
+            "name": "rg-azpathguard-adv"
+          }
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "values": {
+            "name": "vnet-azpathguard"
+          }
+        },
+        {
+          "address": "azurerm_subnet.web",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "web",
+          "values": {
+            "name": "snet-web",
+            "address_prefixes": [
+              "10.0.1.0/24"
+            ]
+          }
+        },
+        {
+          "address": "azurerm_subnet.internal",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "internal",
+          "values": {
+            "name": "snet-internal",
+            "address_prefixes": [
+              "10.0.2.0/24"
+            ]
+          }
+        },
+        {
+          "address": "azurerm_network_security_group.nsg_web",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "nsg_web",
+          "values": {
+            "name": "nsg-web",
+            "security_rule": [
+              {
+                "name": "allow-ssh-admin",
+                "priority": 100,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "source_port_range": "*",
+                "destination_port_range": "22",
+                "destination_port_ranges": [],
+                "source_address_prefix": "203.0.113.0/24",
+                "source_address_prefixes": [],
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": []
+              }
+            ]
+          }
+        },
+        {
+          "address": "azurerm_network_security_group.nsg_internal",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "nsg_internal",
+          "values": {
+            "name": "nsg-internal",
+            "security_rule": [
+              {
+                "name": "deny-ssh-vnet",
+                "priority": 90,
+                "direction": "Inbound",
+                "access": "Deny",
+                "protocol": "Tcp",
+                "source_port_range": "*",
+                "destination_port_range": "22",
+                "destination_port_ranges": [],
+                "source_address_prefix": "VirtualNetwork",
+                "source_address_prefixes": [],
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": []
+              }
+            ]
+          }
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.web",
+          "mode": "managed",
+          "type": "azurerm_subnet_network_security_group_association",
+          "name": "web",
+          "values": {}
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.internal",
+          "mode": "managed",
+          "type": "azurerm_subnet_network_security_group_association",
+          "name": "internal",
+          "values": {}
+        },
+        {
+          "address": "azurerm_public_ip.web_ip",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "web_ip",
+          "values": {
+            "name": "pip-vm-web",
+            "sku": "Standard"
+          }
+        },
+        {
+          "address": "azurerm_network_interface.web_nic",
+          "mode": "managed",
+          "type": "azurerm_network_interface",
+          "name": "web_nic",
+          "values": {
+            "name": "nic-vm-web"
+          }
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.web",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "web",
+          "values": {
+            "name": "vm-web",
+            "size": "Standard_B1s",
+            "identity": [
+              {
+                "type": "SystemAssigned",
+                "identity_ids": null
+              }
+            ]
+          }
+        },
+        {
+          "address": "azurerm_network_interface.app_nic",
+          "mode": "managed",
+          "type": "azurerm_network_interface",
+          "name": "app_nic",
+          "values": {
+            "name": "nic-vm-app"
+          }
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.app",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "app",
+          "values": {
+            "name": "vm-app",
+            "size": "Standard_B1s",
+            "identity": [
+              {
+                "type": "SystemAssigned",
+                "identity_ids": null
+              }
+            ]
+          }
+        },
+        {
+          "address": "azurerm_storage_account.data",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "data",
+          "values": {
+            "name": "stazpgadv123",
+            "allow_nested_items_to_be_public": false
+          }
+        },
+        {
+          "address": "azurerm_storage_container.sensitive",
+          "mode": "managed",
+          "type": "azurerm_storage_container",
+          "name": "sensitive",
+          "values": {
+            "name": "donnees-sensibles",
+            "container_access_type": "private"
+          }
+        },
+        {
+          "address": "azurerm_key_vault.kv",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv",
+          "values": {
+            "name": "kv-azpg-adv123",
+            "sku_name": "standard"
+          }
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "expressions": {}
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_subnet.web",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "web",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            },
+            "virtual_network_name": {
+              "references": [
+                "azurerm_virtual_network.vnet.name",
+                "azurerm_virtual_network.vnet"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_subnet.internal",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "internal",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            },
+            "virtual_network_name": {
+              "references": [
+                "azurerm_virtual_network.vnet.name",
+                "azurerm_virtual_network.vnet"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_network_security_group.nsg_web",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "nsg_web",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_network_security_group.nsg_internal",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "nsg_internal",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.web",
+          "mode": "managed",
+          "type": "azurerm_subnet_network_security_group_association",
+          "name": "web",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "azurerm_subnet.web.id",
+                "azurerm_subnet.web"
+              ]
+            },
+            "network_security_group_id": {
+              "references": [
+                "azurerm_network_security_group.nsg_web.id",
+                "azurerm_network_security_group.nsg_web"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.internal",
+          "mode": "managed",
+          "type": "azurerm_subnet_network_security_group_association",
+          "name": "internal",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "azurerm_subnet.internal.id",
+                "azurerm_subnet.internal"
+              ]
+            },
+            "network_security_group_id": {
+              "references": [
+                "azurerm_network_security_group.nsg_internal.id",
+                "azurerm_network_security_group.nsg_internal"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_public_ip.web_ip",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "web_ip",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_network_interface.web_nic",
+          "mode": "managed",
+          "type": "azurerm_network_interface",
+          "name": "web_nic",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            },
+            "ip_configuration": [
+              {
+                "subnet_id": {
+                  "references": [
+                    "azurerm_subnet.web.id",
+                    "azurerm_subnet.web"
+                  ]
+                },
+                "public_ip_address_id": {
+                  "references": [
+                    "azurerm_public_ip.web_ip.id",
+                    "azurerm_public_ip.web_ip"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.web",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "web",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            },
+            "network_interface_ids": {
+              "references": [
+                "azurerm_network_interface.web_nic.id",
+                "azurerm_network_interface.web_nic"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_network_interface.app_nic",
+          "mode": "managed",
+          "type": "azurerm_network_interface",
+          "name": "app_nic",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            },
+            "ip_configuration": [
+              {
+                "subnet_id": {
+                  "references": [
+                    "azurerm_subnet.internal.id",
+                    "azurerm_subnet.internal"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.app",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "app",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            },
+            "network_interface_ids": {
+              "references": [
+                "azurerm_network_interface.app_nic.id",
+                "azurerm_network_interface.app_nic"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_storage_account.data",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "data",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_storage_container.sensitive",
+          "mode": "managed",
+          "type": "azurerm_storage_container",
+          "name": "sensitive",
+          "expressions": {
+            "storage_account_name": {
+              "references": [
+                "azurerm_storage_account.data.name",
+                "azurerm_storage_account.data"
+              ]
+            }
+          }
+        },
+        {
+          "address": "azurerm_key_vault.kv",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv",
+          "expressions": {
+            "resource_group_name": {
+              "references": [
+                "azurerm_resource_group.rg.name",
+                "azurerm_resource_group.rg"
+              ]
+            },
+            "access_policy": [
+              {
+                "object_id": {
+                  "references": [
+                    "azurerm_linux_virtual_machine.app.identity[0].principal_id",
+                    "azurerm_linux_virtual_machine.app.identity[0]",
+                    "azurerm_linux_virtual_machine.app"
+                  ]
+                }
+              },
+              {
+                "object_id": {
+                  "references": [
+                    "data.azurerm_client_config.current.object_id",
+                    "data.azurerm_client_config.current"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
