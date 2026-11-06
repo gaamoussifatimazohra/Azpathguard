@@ -11,13 +11,13 @@
   expiration: "2026-12-31"
 
 - id: RISK-002
-  risque: "Le compte de stockage stazpgadv123 autorise la lecture anonyme"
+  risque: "Le compte de stockage stazpg1eb65r autorise la lecture anonyme"
   justification: "Lab volontairement vulnérable pour démontrer le chemin d'attaque T1530"
   responsable: "Fatimazahra"
   expiration: "2026-12-31"
 
 - id: RISK-003
-  risque: "Le Key Vault kv-azpg-adv123 n'a pas de policy d'accès restrictive"
+  risque: "Le Key Vault kv-azpg-1eb65r n'a pas de policy d'accès restrictive"
   justification: "Lab vulnérable pour démontrer le chemin d'attaque T1555.006"
   responsable: "Fatimazahra"
   expiration: "2026-12-31"
