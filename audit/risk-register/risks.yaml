@@ -1,0 +1,29 @@
+# Registre des risques acceptés - AzPathGuard
+#
+# Format: chaque risque a un identifiant unique, une description,
+# une justification, un responsable, et une date d'expiration.
+# Le script check_expiry.py vérifie que aucun risque n'est expiré.
+
+- id: RISK-001
+  risque: "Le port SSH (22) est exposé à Internet sur la VM vm-web via le NSG nsg-web"
+  justification: "Nécessaire pour les tests du lab vulnérable (phase d'audit)"
+  responsable: "Fatimazahra"
+  expiration: "2026-12-31"
+
+- id: RISK-002
+  risque: "Le compte de stockage stazpgadv123 autorise la lecture anonyme"
+  justification: "Lab volontairement vulnérable pour démontrer le chemin d'attaque T1530"
+  responsable: "Fatimazahra"
+  expiration: "2026-12-31"
+
+- id: RISK-003
+  risque: "Le Key Vault kv-azpg-adv123 n'a pas de policy d'accès restrictive"
+  justification: "Lab vulnérable pour démontrer le chemin d'attaque T1555.006"
+  responsable: "Fatimazahra"
+  expiration: "2026-12-31"
+
+- id: RISK-004
+  risque: "La VM vm-app a une identité managée avec trop de permissions (Contributor sur le RG)"
+  justification: "Lab vulnérable pour démontrer le chemin d'attaque T1552.005"
+  responsable: "Fatimazahra"
+  expiration: "2026-12-31"
