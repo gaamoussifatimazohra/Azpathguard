@@ -1,0 +1,7 @@
+rule,table,exists,record_count,status,error
+T1021_004,Syslog,True,0,VIDE,None
+T1078_004,AzureActivity,True,0,VIDE,None
+T1133,AzureActivity,True,0,VIDE,None
+T1530,StorageBlobLogs,True,0,VIDE,None
+T1552_005,AADManagedIdentitySignInLogs,True,0,VIDE,None
+T1555_006,AzureDiagnostics,True,0,VIDE,None

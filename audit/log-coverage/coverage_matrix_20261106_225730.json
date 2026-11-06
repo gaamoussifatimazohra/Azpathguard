@@ -1,0 +1,50 @@
+[
+  {
+    "rule": "T1021_004",
+    "table": "Syslog",
+    "exists": true,
+    "record_count": 0,
+    "status": "VIDE",
+    "error": null
+  },
+  {
+    "rule": "T1078_004",
+    "table": "AzureActivity",
+    "exists": true,
+    "record_count": 0,
+    "status": "VIDE",
+    "error": null
+  },
+  {
+    "rule": "T1133",
+    "table": "AzureActivity",
+    "exists": true,
+    "record_count": 0,
+    "status": "VIDE",
+    "error": null
+  },
+  {
+    "rule": "T1530",
+    "table": "StorageBlobLogs",
+    "exists": true,
+    "record_count": 0,
+    "status": "VIDE",
+    "error": null
+  },
+  {
+    "rule": "T1552_005",
+    "table": "AADManagedIdentitySignInLogs",
+    "exists": true,
+    "record_count": 0,
+    "status": "VIDE",
+    "error": null
+  },
+  {
+    "rule": "T1555_006",
+    "table": "AzureDiagnostics",
+    "exists": true,
+    "record_count": 0,
+    "status": "VIDE",
+    "error": null
+  }
+]
