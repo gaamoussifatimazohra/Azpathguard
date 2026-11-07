@@ -51,7 +51,7 @@ resource "azurerm_network_security_group" "nsg_internal" {
 
   security_rule {
     name                       = var.hardened ? "deny-ssh-vnet" : "allow-ssh-vnet"
-    priority                   = var.hardened ? 90 : 100
+    priority                   = 100
     direction                  = "Inbound"
     access                     = var.hardened ? "Deny" : "Allow"
     protocol                   = "Tcp"
