@@ -17,14 +17,20 @@ resource "azurerm_sentinel_alert_rule_scheduled" "azpathguard_t1133" {
   tactics                    = ["InitialAccess"]
   techniques                 = ["T1133"]
   query                      = <<-EOT
-    AzureActivity
+    let ouvertures = AzureActivity
     | where TimeGenerated > ago(1h)
     | where OperationNameValue in~ ("MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/WRITE", "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE")
-    | where ActivityStatusValue in~ ("Success", "Succeeded")
+    | where ActivityStatusValue =~ "Start"
     | where ResourceGroup =~ "rg-azpathguard-lab"
     | extend Req = tostring(parse_json(Properties).requestbody)
     | where Req matches regex @'sourceAddressPrefix"\s*:\s*"(\*|Internet|0\.0\.0\.0/0)"'
-    | where Req matches regex @'destinationPortRange"\s*:\s*"(22|\*)"'
+    | where Req matches regex @'destinationPortRange"\s*:\s*"(22|\*)"';
+    let reussites = AzureActivity
+    | where TimeGenerated > ago(1h)
+    | where ActivityStatusValue in~ ("Success", "Succeeded")
+    | distinct CorrelationId;
+    ouvertures
+    | join kind=inner reussites on CorrelationId
     | project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, ResourceGroup, _ResourceId
   EOT
 }

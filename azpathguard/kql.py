@@ -74,17 +74,22 @@ def fill(template, **values):
 
 # --------------------------------------------------------------------------- modèles KQL
 T_NSG = r"""
-AzureActivity
+let ouvertures = AzureActivity
 | where TimeGenerated > ago(1h)
 | where OperationNameValue in~ ("MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/WRITE", "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE")
-| where ActivityStatusValue in~ ("Success", "Succeeded")
+| where ActivityStatusValue =~ "Start"
 | where ResourceGroup =~ "<<RG>>"
 | extend Req = tostring(parse_json(Properties).requestbody)
 | where Req matches regex @'sourceAddressPrefix"\s*:\s*"(\*|Internet|0\.0\.0\.0/0)"'
-| where Req matches regex @'destinationPortRange"\s*:\s*"(<<PORTS>>|\*)"'
+| where Req matches regex @'destinationPortRange"\s*:\s*"(<<PORTS>>|\*)"';
+let reussites = AzureActivity
+| where TimeGenerated > ago(1h)
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| distinct CorrelationId;
+ouvertures
+| join kind=inner reussites on CorrelationId
 | project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, ResourceGroup, _ResourceId
 """
-
 T_SSH = r"""
 Syslog
 | where TimeGenerated > ago(15m)
