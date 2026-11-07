@@ -21,7 +21,7 @@ resource "azurerm_sentinel_alert_rule_scheduled" "azpathguard_t1133" {
     | where TimeGenerated > ago(1h)
     | where OperationNameValue in~ ("MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/WRITE", "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE")
     | where ActivityStatusValue in~ ("Success", "Succeeded")
-    | where ResourceGroup =~ "rg-azpathguard-adv"
+    | where ResourceGroup =~ "rg-azpathguard-lab"
     | extend Req = tostring(parse_json(Properties).requestbody)
     | where Req matches regex @'sourceAddressPrefix"\s*:\s*"(\*|Internet|0\.0\.0\.0/0)"'
     | where Req matches regex @'destinationPortRange"\s*:\s*"(22|\*)"'
@@ -98,12 +98,12 @@ resource "azurerm_sentinel_alert_rule_scheduled" "azpathguard_t1078_004" {
     let guid = @"^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$";
     let known_callers = AzureActivity
         | where TimeGenerated between (ago(14d) .. ago(1h))
-        | where ResourceGroup =~ "rg-azpathguard-adv"
+        | where ResourceGroup =~ "rg-azpathguard-lab"
         | where Caller matches regex guid
         | distinct Caller;
     AzureActivity
     | where TimeGenerated > ago(1h)
-    | where ResourceGroup =~ "rg-azpathguard-adv"
+    | where ResourceGroup =~ "rg-azpathguard-lab"
     | where ActivityStatusValue in~ ("Success", "Succeeded")
     | where Caller matches regex guid
     | where Caller !in (known_callers)
@@ -129,7 +129,7 @@ resource "azurerm_sentinel_alert_rule_scheduled" "azpathguard_t1555_006" {
     AzureDiagnostics
     | where TimeGenerated > ago(1h)
     | where ResourceProvider == "MICROSOFT.KEYVAULT" and ResourceType == "VAULTS"
-    | where Resource has_any ("kv-azpg-adv123")
+    | where Resource has_any ("kv-azpg-1eb65r")
     | where OperationName in ("SecretGet", "SecretList")
     | where ResultType == "Success"
     | where identity_claim_oid_g !in (allowed_callers)
@@ -153,7 +153,7 @@ resource "azurerm_sentinel_alert_rule_scheduled" "azpathguard_t1530" {
   query                      = <<-EOT
     StorageBlobLogs
     | where TimeGenerated > ago(1h)
-    | where AccountName in~ ("stazpgadv123")
+    | where AccountName in~ ("stazpg1eb65r")
     | where AuthenticationType =~ "Anonymous"
     | where OperationName in ("GetBlob", "ListBlobs")
     | where StatusText =~ "Success"

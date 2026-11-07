@@ -5,4 +5,4 @@
 | Identité managée utilisée depuis une adresse inhabituelle | T1552.005 | CredentialAccess | High | 3 | kql/T1552_005.kql |
 | Identité de service qui agit pour la première fois sur le resource group | T1078.004 | PrivilegeEscalation | Medium | 4 | kql/T1078_004.kql |
 | Lecture de secrets dans le Key Vault | T1555.006 | CredentialAccess | High | 4 | kql/T1555_006.kql |
-| Lecture anonyme du compte de stockage | T1530 | Collection | High | 2 | kql/T1530.kql |
+| Lecture anonyme du compte de stockage | T1530 | Collection | High | 3 | kql/T1530.kql |

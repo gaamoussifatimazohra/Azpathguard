@@ -3,7 +3,7 @@ AzureActivity
 | where TimeGenerated > ago(1h)
 | where OperationNameValue in~ ("MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/WRITE", "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE")
 | where ActivityStatusValue in~ ("Success", "Succeeded")
-| where ResourceGroup =~ "rg-azpathguard-adv"
+| where ResourceGroup =~ "rg-azpathguard-lab"
 | extend Req = tostring(parse_json(Properties).requestbody)
 | where Req matches regex @'sourceAddressPrefix"\s*:\s*"(\*|Internet|0\.0\.0\.0/0)"'
 | where Req matches regex @'destinationPortRange"\s*:\s*"(22|\*)"'
