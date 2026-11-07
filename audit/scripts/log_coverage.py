@@ -162,7 +162,7 @@ def check_table_has_data(workspace_id: str, table_name: str) -> dict:
     if isinstance(result, dict) and "error" in result and result.get("error"):
         error_msg = result["error"]
         # Erreur type: "The query has referenced table 'X' which is not available"
-        if "not available" in error_msg.lower() or "not found" in error_msg.lower():
+        if any(k in error_msg.lower() for k in ("not available", "not found", "failed to resolve", "sem0100")):
             return {"exists": False, "count": 0, "error": "Table not found"}
         return {"exists": False, "count": 0, "error": error_msg}
 
@@ -170,6 +170,11 @@ def check_table_has_data(workspace_id: str, table_name: str) -> dict:
     # - Une liste: [{"tables": [{"name": "PrimaryResult", "columns": [...], "rows": [[75]]}]}]
     # - Un dict: {"tables": [...]}
     # - Une liste directe de rows
+    # Format réel d'az : [{"RecordCount": "18", "TableName": "PrimaryResult"}]
+    if (isinstance(result, list) and result and isinstance(result[0], dict)
+            and "RecordCount" in result[0]):
+        return {"exists": True, "count": int(result[0]["RecordCount"]), "error": None}
+
     tables_data = []
     if isinstance(result, list):
         # Chercher l'élément contenant "tables"
@@ -196,7 +201,7 @@ def check_table_has_data(workspace_id: str, table_name: str) -> dict:
         count = rows[0][0]
         return {"exists": True, "count": int(count), "error": None}
 
-    return {"exists": True, "count": 0, "error": None}
+    return {"exists": False, "count": 0, "error": "Unrecognized response format"}
 
 
 # --- Génération de la matrice ---
@@ -327,7 +332,7 @@ def main():
     args = parser.parse_args()
 
     print("\n  EA4 - Audit de couverture des journaux")
-    print(f"  Workspace: {args.workspace_id}")
+    print("  Workspace: <WORKSPACE_ID>")
     print(f"  Detections: {args.detections_dir}")
     print()
 
@@ -342,7 +347,7 @@ def main():
         print("ÉCHEC")
         print("  Erreur: Azure CLI non connecté. Lancez 'az login' d'abord.")
         sys.exit(1)
-    print(f"OK ({check.stdout.strip()})")
+    print("OK (compte Azure CLI connecte)")
 
     # Construire la matrice
     matrix = build_coverage_matrix(args.detections_dir, args.workspace_id)

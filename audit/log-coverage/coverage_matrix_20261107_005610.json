@@ -11,24 +11,24 @@
     "rule": "T1078_004",
     "table": "AzureActivity",
     "exists": true,
-    "record_count": 0,
-    "status": "VIDE",
+    "record_count": 77,
+    "status": "PRÉSENTE",
     "error": null
   },
   {
     "rule": "T1133",
     "table": "AzureActivity",
     "exists": true,
-    "record_count": 0,
-    "status": "VIDE",
+    "record_count": 77,
+    "status": "PRÉSENTE",
     "error": null
   },
   {
     "rule": "T1530",
     "table": "StorageBlobLogs",
     "exists": true,
-    "record_count": 0,
-    "status": "VIDE",
+    "record_count": 18,
+    "status": "PRÉSENTE",
     "error": null
   },
   {
@@ -43,8 +43,8 @@
     "rule": "T1555_006",
     "table": "AzureDiagnostics",
     "exists": true,
-    "record_count": 0,
-    "status": "VIDE",
+    "record_count": 13,
+    "status": "PRÉSENTE",
     "error": null
   }
 ]
