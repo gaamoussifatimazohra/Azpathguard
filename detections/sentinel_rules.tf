@@ -67,7 +67,7 @@ resource "azurerm_sentinel_alert_rule_scheduled" "azpathguard_t1552_005" {
   description                = "Une identité managée s'authentifie depuis une IP jamais vue : jeton du service de metadonnees possiblement vole (T1552.005)."
   severity                   = "High"
   enabled                    = true
-  query_frequency            = "PT15M"
+  query_frequency            = "PT1H"
   query_period               = "P14D"
   trigger_operator           = "GreaterThan"
   trigger_threshold          = 0
@@ -94,7 +94,7 @@ resource "azurerm_sentinel_alert_rule_scheduled" "azpathguard_t1078_004" {
   description                = "Un compte de service ou une identité managée effectue une opération sur le resource group alors qu'il ne l'avait jamais fait (T1078.004)."
   severity                   = "Medium"
   enabled                    = true
-  query_frequency            = "PT15M"
+  query_frequency            = "PT1H"
   query_period               = "P14D"
   trigger_operator           = "GreaterThan"
   trigger_threshold          = 0
