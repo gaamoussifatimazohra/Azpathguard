@@ -11,8 +11,8 @@
   expiration: "2026-12-31"
 
 - id: RISK-002
-  risque: "Le compte de stockage stazpg1eb65r autorise la lecture anonyme"
-  justification: "Lab volontairement vulnérable pour démontrer le chemin d'attaque T1530"
+  risque: "Le compte de stockage stazpg1eb65r autorise l'accès public aux blobs (allowBlobPublicAccess à True) et son accès réseau public est ouvert"
+  justification: "Lab volontairement vulnérable pour démontrer le chemin d'attaque T1530 (Internet vers le compte de stockage, chemin n°1 d'AzPathGuard)"
   responsable: "Fatimazahra"
   expiration: "2026-12-31"
 
@@ -23,7 +23,7 @@
   expiration: "2026-12-31"
 
 - id: RISK-004
-  risque: "La VM vm-app a une identité managée avec trop de permissions (Contributor sur le RG)"
-  justification: "Lab vulnérable pour démontrer le chemin d'attaque T1552.005"
+  risque: "L'identité managée de vm-app a le rôle Contributor sur le groupe de ressources rg-azpathguard-lab (chemins AzPathGuard n°5 et n°6)"
+  justification: "Lab vulnérable pour démontrer l'escalade de privilèges par identité (T1078.004) ; l'accès à l'identité par l'API de métadonnées (T1552.005) est le saut précédent"
   responsable: "Fatimazahra"
   expiration: "2026-12-31"
