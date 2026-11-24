@@ -1,0 +1,61 @@
+{
+  "source_date": "2026-11-06",
+  "records": 85,
+  "distinct_check_ids": 62,
+  "statuses": {
+    "FAIL": 67,
+    "PASS": 18
+  },
+  "failed_severities": {
+    "Low": 2,
+    "High": 37,
+    "Medium": 28
+  },
+  "source_sha256": "147366ccbaceee2e7a400b3d6a2a2989b61f7ebb62e02a16893b3f5a8a0e1a34",
+  "scopes": {
+    "abonnement": {
+      "total": 29,
+      "statuses": {
+        "FAIL": 27,
+        "PASS": 2
+      },
+      "failed_severities": {
+        "Low": 1,
+        "High": 17,
+        "Medium": 9
+      }
+    },
+    "tenant_nonclasse": {
+      "total": 3,
+      "statuses": {
+        "FAIL": 3
+      },
+      "failed_severities": {
+        "Medium": 1,
+        "High": 2
+      }
+    },
+    "lab": {
+      "total": 33,
+      "statuses": {
+        "PASS": 16,
+        "FAIL": 17
+      },
+      "failed_severities": {
+        "High": 8,
+        "Medium": 8,
+        "Low": 1
+      }
+    },
+    "autres_groupes": {
+      "total": 20,
+      "statuses": {
+        "FAIL": 20
+      },
+      "failed_severities": {
+        "High": 10,
+        "Medium": 10
+      }
+    }
+  }
+}

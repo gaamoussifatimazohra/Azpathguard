@@ -1,0 +1,32 @@
+{
+  "observed_at_utc": "2026-11-18T09:55:11.380Z",
+  "window_hours": 24,
+  "source": "Portail Azure / requete KQL executee",
+  "rows": [
+    {
+      "table": "AADManagedIdentitySignInLogs",
+      "lines": 0,
+      "last_utc": null
+    },
+    {
+      "table": "AzureActivity",
+      "lines": 57,
+      "last_utc": "2026-11-18T01:04:12.153Z"
+    },
+    {
+      "table": "AzureDiagnostics",
+      "lines": 21,
+      "last_utc": "2026-11-18T01:04:13.679Z"
+    },
+    {
+      "table": "StorageBlobLogs",
+      "lines": 63,
+      "last_utc": "2026-11-18T09:51:03.761Z"
+    },
+    {
+      "table": "Syslog",
+      "lines": 0,
+      "last_utc": null
+    }
+  ]
+}

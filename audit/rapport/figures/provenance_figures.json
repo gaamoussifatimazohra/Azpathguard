@@ -1,0 +1,79 @@
+[
+  {
+    "file": "01_checkov.png",
+    "caption": "Réexécutions Checkov 3.4.3 sur les mêmes fichiers Terraform ; seule la variable hardened est modifiée.",
+    "source": "Sources : checkov_initial_extrait.json et checkov_durci_extrait.json",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "02_prowler_perimetre.png",
+    "caption": "Reclassement des résultats Prowler selon les identifiants de ressources ; les résultats hors lab sont exclus du benchmark local.",
+    "source": "Source : rapport OCSF original du 6 novembre 2026, recompte local",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "03_comparaison.png",
+    "caption": "Comparaison corrigée, avec le périmètre Prowler du lab et l’absence de mesure cloud durcie explicitement indiqués.",
+    "source": "Source : comparaison corrigee / comparison_verified.json",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "04_journaux.png",
+    "caption": "Six règles, cinq tables distinctes ; quatre règles utilisent une table alimentée dans la mesure historique.",
+    "source": "Source : matrice archivee du 7 novembre 2026 ; pas de mesure Azure actuelle",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "05_tracabilite.png",
+    "caption": "Recomptage des modifications du CSV historique. Le volume total de 589 événements n’est pas prouvé par l’export brut disponible.",
+    "source": "Source : CSV historique recompte / tracabilite_recomptee.json",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "06_registre.png",
+    "caption": "Contrôle strict du registre : code 0 pour des dates non expirées, 1 pour une expiration et 2 pour un registre invalide.",
+    "source": "Sources : registre_verification et tests / registre des risques fourni",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "07_tests.png",
+    "caption": "Résultat réel de la suite de tests après correction. Il ne constitue pas une mesure de couverture du code ni une preuve d’état Azure.",
+    "source": "Source : preuves/01_tests.txt ; environnement local documente",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "08_registre_ci.png",
+    "caption": "Vérification sur un jeu de test local : le registre ne supprime pas le chemin résiduel et ne neutralise pas le contrôle de criticité.",
+    "source": "Sources : 04_cli_hardened_internet.txt et 05_cli_hardened_all.txt",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "09_erreurs_collecte.png",
+    "caption": "Les états de collecte corrigés évitent de transformer un échec de requête en absence de journaux.",
+    "source": "Source : log_coverage.py corrige ; tests de regression simules",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "10_configuration.png",
+    "caption": "Paramètres du scan Checkov effectivement utilisés, sans exclusion volontaire de contrôle ni connexion Azure.",
+    "source": "Source : configuration_audit/checkov-config.yaml ; scans locaux verifies",
+    "kind": "figure_documentaire_300dpi",
+    "width_px": 3000
+  },
+  {
+    "file": "11_capture_azure_historique.png",
+    "kind": "capture_originale_non_retouchee",
+    "caption": "Capture historique du rapport technique, figure 102 : 11 lignes StorageBlobLogs, 10 AzureDiagnostics et 75 AzureActivity le 6 novembre 2026. La légende originale indiquait 15 au lieu des 75 visibles.",
+    "source": "Rapport_AzPathGuard.docx, figure 102",
+    "width_px": 1300
+  }
+]

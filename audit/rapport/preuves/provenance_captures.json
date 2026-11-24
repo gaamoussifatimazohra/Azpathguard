@@ -1,0 +1,74 @@
+[
+  {
+    "file": "captures/apres/01_nsg_ssh_admin.jpg",
+    "sha256": "9249bd5917bcb118970033295e891583dfaa101e77c8e22489c9533cb376bdda",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T09:53:03.508065+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/apres/02_stockage_anonyme_desactive.jpg",
+    "sha256": "c6e5e3bce13d3cd362c415e0dcafc4b1cb7ff6919e39496cc4db0a812ab51e3d",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T09:53:39.243169+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/apres/03_stockage_conteneur_prive.jpg",
+    "sha256": "a2602dd450165abb34d1b3bbd55ea7fc4820a5c7f7c7e40598a776d7e3320cb5",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T09:51:06.156118+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/apres/04_vm_app_identite_active.jpg",
+    "sha256": "bd2ee13fc34e1d15ea06ea6326e30983355ea2138ac018a04f2c780b752cabd2",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T09:52:19.187408+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/apres/05b_roles_principal_aucune_attribution.jpg",
+    "sha256": "a4198c076966cc1f638ce2b0674e16931d392c26e06f526d1ea097c77735ee8d",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T09:52:40.077479+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/apres/05_IAM_RG_vm_app_aucun_resultat.jpg",
+    "sha256": "57e651e628f18c843727fc657ec1c8ae4e5e23553815a1d26917d328083456eb",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T09:51:41.746556+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/apres/06_couverture_5_tables_24h.jpg",
+    "sha256": "5d15af81186dd458bc4a7302f684bfe096ef351ea935339ad3ead653b3a22e4d",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T09:55:11.378786+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/avant/01_AVANT_NSG_SSH.jpg",
+    "sha256": "b087f115f6d49cda31cbf891a374668681bb8fcf36d7f76f4238e173bc2ed217",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T00:18:28.019669+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  },
+  {
+    "file": "captures/avant/02_AVANT_Stockage_Anonyme.jpg",
+    "sha256": "caf5c5c13a613cb209e69371628ddf050ff7ae56471b2afb9d787241b234b2b8",
+    "width_px": 1280,
+    "height_px": 680,
+    "file_modified_utc": "2026-11-18T00:19:09.579719+00:00",
+    "kind": "capture_portail_reelle_recadree_bandeau_compte_exclu"
+  }
+]

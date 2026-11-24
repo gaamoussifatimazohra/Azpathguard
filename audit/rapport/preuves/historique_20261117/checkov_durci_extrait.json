@@ -1,0 +1,328 @@
+{
+  "summary": {
+    "passed": 33,
+    "failed": 19,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 30,
+    "checkov_version": "3.4.3"
+  },
+  "results": {
+    "passed_checks": [
+      {
+        "check_id": "CKV_AZURE_118",
+        "check_name": "Ensure that Network Interfaces disable IP forwarding",
+        "resource": "azurerm_network_interface.web_nic",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_1",
+        "check_name": "Ensure Azure Instance does not use basic authentication(Use SSH Key Instead)",
+        "resource": "azurerm_linux_virtual_machine.web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_178",
+        "check_name": "Ensure linux VM enables SSH with keys for secure communication",
+        "resource": "azurerm_linux_virtual_machine.web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_179",
+        "check_name": "Ensure VM agent is installed",
+        "resource": "azurerm_linux_virtual_machine.web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_149",
+        "check_name": "Ensure that Virtual machine does not enable password authentication",
+        "resource": "azurerm_linux_virtual_machine.web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_92",
+        "check_name": "Ensure that Virtual Machines use managed disks",
+        "resource": "azurerm_linux_virtual_machine.web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_118",
+        "check_name": "Ensure that Network Interfaces disable IP forwarding",
+        "resource": "azurerm_network_interface.app_nic",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_1",
+        "check_name": "Ensure Azure Instance does not use basic authentication(Use SSH Key Instead)",
+        "resource": "azurerm_linux_virtual_machine.app",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_178",
+        "check_name": "Ensure linux VM enables SSH with keys for secure communication",
+        "resource": "azurerm_linux_virtual_machine.app",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_179",
+        "check_name": "Ensure VM agent is installed",
+        "resource": "azurerm_linux_virtual_machine.app",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_149",
+        "check_name": "Ensure that Virtual machine does not enable password authentication",
+        "resource": "azurerm_linux_virtual_machine.app",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_92",
+        "check_name": "Ensure that Virtual Machines use managed disks",
+        "resource": "azurerm_linux_virtual_machine.app",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_36",
+        "check_name": "Ensure 'Trusted Microsoft Services' is enabled for Storage Account access",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_44",
+        "check_name": "Ensure Storage Account is using the latest version of TLS encryption",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_3",
+        "check_name": "Ensure that 'enable_https_traffic_only' is enabled",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_244",
+        "check_name": "Avoid the use of local users for Azure Storage unless necessary",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_34",
+        "check_name": "Ensure that 'Public access level' is set to Private for blob containers",
+        "resource": "azurerm_storage_container.sensitive",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_111",
+        "check_name": "Ensure that key vault enables soft delete",
+        "resource": "azurerm_key_vault.kv",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_183",
+        "check_name": "Ensure that VNET uses local DNS addresses",
+        "resource": "azurerm_virtual_network.vnet",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_182",
+        "check_name": "Ensure that VNET has at least 2 connected DNS Endpoints",
+        "resource": "azurerm_virtual_network.vnet",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_160",
+        "check_name": "Ensure that HTTP (port 80) access is restricted from the internet",
+        "resource": "azurerm_network_security_group.nsg_web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_9",
+        "check_name": "Ensure that RDP access is restricted from the internet",
+        "resource": "azurerm_network_security_group.nsg_web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_10",
+        "check_name": "Ensure that SSH access is restricted from the internet",
+        "resource": "azurerm_network_security_group.nsg_web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_77",
+        "check_name": "Ensure that UDP Services are restricted from the Internet ",
+        "resource": "azurerm_network_security_group.nsg_web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_160",
+        "check_name": "Ensure that HTTP (port 80) access is restricted from the internet",
+        "resource": "azurerm_network_security_group.nsg_internal",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_9",
+        "check_name": "Ensure that RDP access is restricted from the internet",
+        "resource": "azurerm_network_security_group.nsg_internal",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_10",
+        "check_name": "Ensure that SSH access is restricted from the internet",
+        "resource": "azurerm_network_security_group.nsg_internal",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_77",
+        "check_name": "Ensure that UDP Services are restricted from the Internet ",
+        "resource": "azurerm_network_security_group.nsg_internal",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_119",
+        "check_name": "Ensure that Network Interfaces don't use public IPs",
+        "resource": "azurerm_network_interface.app_nic",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_8",
+        "check_name": "Ensure the storage container storing the activity logs is not publicly accessible",
+        "resource": "azurerm_storage_container.sensitive",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_31",
+        "check_name": "Ensure VNET subnet is configured with a Network Security Group (NSG)",
+        "resource": "azurerm_subnet.web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_31",
+        "check_name": "Ensure VNET subnet is configured with a Network Security Group (NSG)",
+        "resource": "azurerm_subnet.internal",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_39",
+        "check_name": "Ensure Azure VM is not configured with public IP and serial console access",
+        "resource": "azurerm_network_interface.app_nic",
+        "severity": null
+      }
+    ],
+    "failed_checks": [
+      {
+        "check_id": "CKV_AZURE_50",
+        "check_name": "Ensure Virtual Machine Extensions are not Installed",
+        "resource": "azurerm_linux_virtual_machine.web",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_50",
+        "check_name": "Ensure Virtual Machine Extensions are not Installed",
+        "resource": "azurerm_linux_virtual_machine.app",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_59",
+        "check_name": "Ensure that Storage accounts disallow public access",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_33",
+        "check_name": "Ensure Storage logging is enabled for Queue service for read, write and delete requests",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_206",
+        "check_name": "Ensure that Storage Accounts use replication",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_190",
+        "check_name": "Ensure that Storage blobs restrict public access",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_189",
+        "check_name": "Ensure that Azure Key Vault disables public network access",
+        "resource": "azurerm_key_vault.kv",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_109",
+        "check_name": "Ensure that key vault allows firewall rules settings",
+        "resource": "azurerm_key_vault.kv",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_110",
+        "check_name": "Ensure that key vault enables purge protection",
+        "resource": "azurerm_key_vault.kv",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_42",
+        "check_name": "Ensure the key vault is recoverable",
+        "resource": "azurerm_key_vault.kv",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_32",
+        "check_name": "Ensure private endpoint is configured to key vault",
+        "resource": "azurerm_key_vault.kv",
+        "severity": null
+      },
+      {
+        "check_id": "CKV_AZURE_119",
+        "check_name": "Ensure that Network Interfaces don't use public IPs",
+        "resource": "azurerm_network_interface.web_nic",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_40",
+        "check_name": "Ensure storage account is not configured with Shared Key authorization",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_47",
+        "check_name": "Ensure storage account is configured without blob anonymous access",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_33",
+        "check_name": "Ensure storage account is configured with private endpoint",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_41",
+        "check_name": "Ensure storage account is configured with SAS expiration policy",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_38",
+        "check_name": "Ensure soft-delete is enabled on Azure storage account",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_1",
+        "check_name": "Ensure storage for critical data are encrypted with Customer Managed Key",
+        "resource": "azurerm_storage_account.data",
+        "severity": null
+      },
+      {
+        "check_id": "CKV2_AZURE_21",
+        "check_name": "Ensure Storage logging is enabled for Blob service for read requests",
+        "resource": "azurerm_storage_container.sensitive",
+        "severity": null
+      }
+    ]
+  }
+}

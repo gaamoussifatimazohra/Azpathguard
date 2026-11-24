@@ -1,0 +1,8 @@
+python audit/scripts/check_expiry.py --today 2026-11-24
+
+4 risques ; contr├┤le au 2026-11-24
+RISK-001 : expiration 2026-12-31
+RISK-002 : expiration 2026-12-31
+RISK-003 : expiration 2026-12-31
+RISK-004 : expiration 2026-12-31
+Aucun risque expir├® ├á cette date. Le contr├┤le des dates ne remplace pas la d├®cision d'acceptation.

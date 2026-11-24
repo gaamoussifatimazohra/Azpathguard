@@ -1,0 +1,497 @@
+{
+  "vulnerable": {
+    "checkov": {
+      "tool": "Checkov",
+      "unit": "controles",
+      "available": true,
+      "passed": 31,
+      "failed": 21,
+      "skipped": 0,
+      "total": 52,
+      "resource_counts_by_report": [
+        30
+      ],
+      "severities": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 21
+      },
+      "failed_checks_detail": [
+        {
+          "check_id": "CKV_AZURE_50",
+          "check_name": "Ensure Virtual Machine Extensions are not Installed",
+          "resource": "azurerm_linux_virtual_machine.web",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_50",
+          "check_name": "Ensure Virtual Machine Extensions are not Installed",
+          "resource": "azurerm_linux_virtual_machine.app",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_59",
+          "check_name": "Ensure that Storage accounts disallow public access",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_33",
+          "check_name": "Ensure Storage logging is enabled for Queue service for read, write and delete requests",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_206",
+          "check_name": "Ensure that Storage Accounts use replication",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_190",
+          "check_name": "Ensure that Storage blobs restrict public access",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_34",
+          "check_name": "Ensure that 'Public access level' is set to Private for blob containers",
+          "resource": "azurerm_storage_container.sensitive",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_189",
+          "check_name": "Ensure that Azure Key Vault disables public network access",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_109",
+          "check_name": "Ensure that key vault allows firewall rules settings",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_110",
+          "check_name": "Ensure that key vault enables purge protection",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_42",
+          "check_name": "Ensure the key vault is recoverable",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_10",
+          "check_name": "Ensure that SSH access is restricted from the internet",
+          "resource": "azurerm_network_security_group.nsg_web",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_32",
+          "check_name": "Ensure private endpoint is configured to key vault",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_119",
+          "check_name": "Ensure that Network Interfaces don't use public IPs",
+          "resource": "azurerm_network_interface.web_nic",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_40",
+          "check_name": "Ensure storage account is not configured with Shared Key authorization",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_47",
+          "check_name": "Ensure storage account is configured without blob anonymous access",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_33",
+          "check_name": "Ensure storage account is configured with private endpoint",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_41",
+          "check_name": "Ensure storage account is configured with SAS expiration policy",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_38",
+          "check_name": "Ensure soft-delete is enabled on Azure storage account",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_21",
+          "check_name": "Ensure Storage logging is enabled for Blob service for read requests",
+          "resource": "azurerm_storage_container.sensitive",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_1",
+          "check_name": "Ensure storage for critical data are encrypted with Customer Managed Key",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        }
+      ]
+    },
+    "prowler": {
+      "tool": "Prowler",
+      "unit": "controles_ressources",
+      "available": true,
+      "resource_group_filter": "rg-azpathguard-lab",
+      "source_records": 85,
+      "excluded_records": 52,
+      "passed": 16,
+      "failed": 17,
+      "manual": 0,
+      "muted": 0,
+      "unknown_status": 0,
+      "total": 33,
+      "severities": {
+        "critical": 0,
+        "high": 8,
+        "medium": 8,
+        "low": 1,
+        "info": 0,
+        "unknown": 0
+      },
+      "failed_checks_detail": [
+        {
+          "check_id": "keyvault_private_endpoints",
+          "severity": "high",
+          "check_name": "Key Vault uses private endpoints"
+        },
+        {
+          "check_id": "keyvault_rbac_enabled",
+          "severity": "high",
+          "check_name": "Key Vault uses Azure RBAC for access control"
+        },
+        {
+          "check_id": "keyvault_recoverable",
+          "severity": "high",
+          "check_name": "Key Vault has soft delete and purge protection enabled"
+        },
+        {
+          "check_id": "network_ssh_internet_access_restricted",
+          "severity": "high",
+          "check_name": "Network security group does not allow inbound SSH (TCP port 22) from the Internet"
+        },
+        {
+          "check_id": "network_vnet_ddos_protection_enabled",
+          "severity": "medium",
+          "check_name": "Virtual network has Azure DDoS Network Protection enabled"
+        },
+        {
+          "check_id": "storage_account_key_access_disabled",
+          "severity": "high",
+          "check_name": "Storage account has shared key access disabled"
+        },
+        {
+          "check_id": "storage_account_public_network_access_disabled",
+          "severity": "high",
+          "check_name": "Storage account has 'Public Network Access' disabled"
+        },
+        {
+          "check_id": "storage_blob_public_access_level_is_disabled",
+          "severity": "high",
+          "check_name": "Storage account has 'Allow Blob Anonymous Access' disabled"
+        },
+        {
+          "check_id": "storage_blob_versioning_is_enabled",
+          "severity": "medium",
+          "check_name": "Storage account has blob versioning enabled"
+        },
+        {
+          "check_id": "storage_default_network_access_rule_is_denied",
+          "severity": "high",
+          "check_name": "Storage account default network access rule is set to Deny"
+        },
+        {
+          "check_id": "storage_default_to_entra_authorization_enabled",
+          "severity": "medium",
+          "check_name": "Storage account uses Microsoft Entra authorization by default"
+        },
+        {
+          "check_id": "storage_ensure_private_endpoints_in_storage_accounts",
+          "severity": "medium",
+          "check_name": "Storage account has private endpoint connections"
+        },
+        {
+          "check_id": "storage_ensure_soft_delete_is_enabled",
+          "severity": "medium",
+          "check_name": "Storage account has soft delete for containers enabled"
+        },
+        {
+          "check_id": "storage_geo_redundant_enabled",
+          "severity": "medium",
+          "check_name": "Azure Storage account uses geo-redundant replication (GRS, GZRS, RA-GRS, or RA-GZRS)"
+        },
+        {
+          "check_id": "storage_infrastructure_encryption_is_enabled",
+          "severity": "low",
+          "check_name": "Storage account has infrastructure encryption enabled"
+        },
+        {
+          "check_id": "storage_key_rotation_90_days",
+          "severity": "medium",
+          "check_name": "Storage account has access key expiration period set to 90 days or less"
+        },
+        {
+          "check_id": "storage_smb_channel_encryption_with_secure_algorithm",
+          "severity": "medium",
+          "check_name": "Storage account uses AES-256-GCM for SMB channel encryption on file shares"
+        }
+      ]
+    },
+    "azpathguard": {
+      "tool": "AzPathGuard",
+      "unit": "chemins",
+      "available": true,
+      "paths_found": 7,
+      "critical": 7,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "internet": 4,
+      "identity": 3,
+      "paths": [
+        {
+          "number": 1,
+          "level": "CRITICAL",
+          "score": 80,
+          "entry": "internet",
+          "target": "azurerm_storage_account.data"
+        },
+        {
+          "number": 2,
+          "level": "CRITICAL",
+          "score": 74,
+          "entry": "internet",
+          "target": "azurerm_key_vault.kv"
+        },
+        {
+          "number": 3,
+          "level": "CRITICAL",
+          "score": 74,
+          "entry": "internet",
+          "target": "azurerm_storage_account.data"
+        },
+        {
+          "number": 4,
+          "level": "CRITICAL",
+          "score": 73,
+          "entry": "internet",
+          "target": "azurerm_key_vault.kv"
+        },
+        {
+          "number": 5,
+          "level": "CRITICAL",
+          "score": 71,
+          "entry": "identity",
+          "target": "azurerm_key_vault.kv"
+        },
+        {
+          "number": 6,
+          "level": "CRITICAL",
+          "score": 71,
+          "entry": "identity",
+          "target": "azurerm_storage_account.data"
+        },
+        {
+          "number": 7,
+          "level": "CRITICAL",
+          "score": 70,
+          "entry": "identity",
+          "target": "azurerm_key_vault.kv"
+        }
+      ]
+    }
+  },
+  "hardened": {
+    "checkov": {
+      "tool": "Checkov",
+      "unit": "controles",
+      "available": true,
+      "passed": 33,
+      "failed": 19,
+      "skipped": 0,
+      "total": 52,
+      "resource_counts_by_report": [
+        30
+      ],
+      "severities": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 19
+      },
+      "failed_checks_detail": [
+        {
+          "check_id": "CKV_AZURE_50",
+          "check_name": "Ensure Virtual Machine Extensions are not Installed",
+          "resource": "azurerm_linux_virtual_machine.web",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_50",
+          "check_name": "Ensure Virtual Machine Extensions are not Installed",
+          "resource": "azurerm_linux_virtual_machine.app",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_59",
+          "check_name": "Ensure that Storage accounts disallow public access",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_33",
+          "check_name": "Ensure Storage logging is enabled for Queue service for read, write and delete requests",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_206",
+          "check_name": "Ensure that Storage Accounts use replication",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_190",
+          "check_name": "Ensure that Storage blobs restrict public access",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_189",
+          "check_name": "Ensure that Azure Key Vault disables public network access",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_109",
+          "check_name": "Ensure that key vault allows firewall rules settings",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_110",
+          "check_name": "Ensure that key vault enables purge protection",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_42",
+          "check_name": "Ensure the key vault is recoverable",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_32",
+          "check_name": "Ensure private endpoint is configured to key vault",
+          "resource": "azurerm_key_vault.kv",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV_AZURE_119",
+          "check_name": "Ensure that Network Interfaces don't use public IPs",
+          "resource": "azurerm_network_interface.web_nic",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_40",
+          "check_name": "Ensure storage account is not configured with Shared Key authorization",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_47",
+          "check_name": "Ensure storage account is configured without blob anonymous access",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_33",
+          "check_name": "Ensure storage account is configured with private endpoint",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_41",
+          "check_name": "Ensure storage account is configured with SAS expiration policy",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_38",
+          "check_name": "Ensure soft-delete is enabled on Azure storage account",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_1",
+          "check_name": "Ensure storage for critical data are encrypted with Customer Managed Key",
+          "resource": "azurerm_storage_account.data",
+          "severity": "unknown"
+        },
+        {
+          "check_id": "CKV2_AZURE_21",
+          "check_name": "Ensure Storage logging is enabled for Blob service for read requests",
+          "resource": "azurerm_storage_container.sensitive",
+          "severity": "unknown"
+        }
+      ]
+    },
+    "prowler": {
+      "tool": "Prowler",
+      "unit": "controles_ressources",
+      "available": false,
+      "reason": "Non mesuré / preuve non fournie"
+    },
+    "azpathguard": {
+      "tool": "AzPathGuard",
+      "unit": "chemins",
+      "available": true,
+      "paths_found": 1,
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "internet": 0,
+      "identity": 1,
+      "paths": [
+        {
+          "number": 1,
+          "level": "CRITICAL",
+          "score": 70,
+          "entry": "identity",
+          "target": "azurerm_key_vault.kv"
+        }
+      ]
+    }
+  },
+  "generated_at_utc": "2026-11-17T23:39:10.175159+00:00",
+  "source_sha256": {
+    "checkov_vulnerable": "9449aefc58dc4ae0e37a89c2508d6516153825873fd56a7fde79781565298c85",
+    "checkov_hardened": "2730e7cae590d26f4a3bf0dd7cc6e1e2527118977eeef83841cf6ee46f7fd649",
+    "prowler_vulnerable": "147366ccbaceee2e7a400b3d6a2a2989b61f7ebb62e02a16893b3f5a8a0e1a34",
+    "azpathguard_vulnerable": "f903768a1a32691736f2eeadd3a9f1276d82b027c1b66779e4b515d785b942be",
+    "azpathguard_hardened": "1983e092712ce4854bc87195624cf7f629c04d5405ebf5de23a1f8074621a69a"
+  }
+}

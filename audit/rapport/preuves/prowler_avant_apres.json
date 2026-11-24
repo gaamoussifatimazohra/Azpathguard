@@ -1,0 +1,269 @@
+{
+  "generated_at_utc": "2026-11-18T10:09:16.943740+00:00",
+  "resource_group": "rg-azpathguard-lab",
+  "before": {
+    "source_records": 85,
+    "lab_records": 32,
+    "versions": [
+      "5.48.0"
+    ],
+    "statuses": {
+      "PASS": 15,
+      "FAIL": 17
+    },
+    "sha256": "147366ccbaceee2e7a400b3d6a2a2989b61f7ebb62e02a16893b3f5a8a0e1a34"
+  },
+  "after": {
+    "source_records": 86,
+    "lab_records": 33,
+    "versions": [
+      "5.48.0"
+    ],
+    "statuses": {
+      "PASS": 17,
+      "FAIL": 16
+    },
+    "sha256": "5284f5b4c31dfe4968c3b33ccb613791c01b6be9da5a9011e4cf13b3bf301631"
+  },
+  "same_reported_tool_versions": true,
+  "matched_pairs": 32,
+  "only_before": 0,
+  "only_after": 1,
+  "transitions": {
+    "FAIL->FAIL": 15,
+    "FAIL->PASS": 2,
+    "PASS->PASS": 15
+  },
+  "matched_details": [
+    {
+      "check_id": "keyvault_logging_enabled",
+      "resource_alias": "resource-295e65a99a51",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "keyvault_private_endpoints",
+      "resource_alias": "resource-295e65a99a51",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "keyvault_rbac_enabled",
+      "resource_alias": "resource-295e65a99a51",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "keyvault_recoverable",
+      "resource_alias": "resource-295e65a99a51",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_http_internet_access_restricted",
+      "resource_alias": "resource-a4189182fcb8",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_http_internet_access_restricted",
+      "resource_alias": "resource-bdf00ccda3a8",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_rdp_internet_access_restricted",
+      "resource_alias": "resource-a4189182fcb8",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_rdp_internet_access_restricted",
+      "resource_alias": "resource-bdf00ccda3a8",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_ssh_internet_access_restricted",
+      "resource_alias": "resource-a4189182fcb8",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_ssh_internet_access_restricted",
+      "resource_alias": "resource-bdf00ccda3a8",
+      "before": "FAIL",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_subnet_nsg_associated",
+      "resource_alias": "resource-a2bb7da16aed",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_subnet_nsg_associated",
+      "resource_alias": "resource-38d1a74908b1",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_udp_internet_access_restricted",
+      "resource_alias": "resource-a4189182fcb8",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_udp_internet_access_restricted",
+      "resource_alias": "resource-bdf00ccda3a8",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "network_vnet_ddos_protection_enabled",
+      "resource_alias": "resource-165929f914d1",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_account_key_access_disabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "storage_account_public_network_access_disabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "storage_blob_public_access_level_is_disabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "storage_blob_versioning_is_enabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_cross_tenant_replication_disabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "storage_default_network_access_rule_is_denied",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "storage_default_to_entra_authorization_enabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_ensure_azure_services_are_trusted_to_access_is_enabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_ensure_file_shares_soft_delete_is_enabled",
+      "resource_alias": "resource-0256b8244465",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_ensure_minimum_tls_version_12",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_ensure_private_endpoints_in_storage_accounts",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_ensure_soft_delete_is_enabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_geo_redundant_enabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_infrastructure_encryption_is_enabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "low"
+    },
+    {
+      "check_id": "storage_key_rotation_90_days",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    },
+    {
+      "check_id": "storage_secure_transfer_required_is_enabled",
+      "resource_alias": "resource-58d9d6c497e9",
+      "before": "PASS",
+      "after": "PASS",
+      "severity_after": "high"
+    },
+    {
+      "check_id": "storage_smb_channel_encryption_with_secure_algorithm",
+      "resource_alias": "resource-0256b8244465",
+      "before": "FAIL",
+      "after": "FAIL",
+      "severity_after": "medium"
+    }
+  ],
+  "limits": [
+    "Missing finding is not PASS.",
+    "Global tenant/subscription findings excluded.",
+    "Counts refer to check/resource findings, not exploitable vulnerabilities.",
+    "Version equality does not prove identical permissions or successful collection."
+  ]
+}

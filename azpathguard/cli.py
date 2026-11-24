@@ -28,6 +28,8 @@ def main(argv=None):
                     help="nombre maximal de sauts par chemin")
     ap.add_argument("--report", metavar="PREFIX",
                     help="écrit aussi PREFIX.dot, PREFIX.png et PREFIX.txt")
+    ap.add_argument("--risk-register", metavar="YAML",
+                    help="valide le registre et affiche ses liens ; ne supprime aucun chemin")
     args = ap.parse_args(argv)
 
     try:
@@ -42,6 +44,22 @@ def main(argv=None):
 
     print(format_report(paths) if paths else "Aucun chemin d'attaque trouvé.")
 
+    expired = []
+    if args.risk_register:
+        from .risk_register import RegistryError, load_risks, expired_risks, match_risks
+        try:
+            risks = load_risks(args.risk_register)
+            expired = expired_risks(risks)
+        except RegistryError as e:
+            print(f"Erreur registre : {e}", file=sys.stderr)
+            return 2
+        print(f"Registre : {len(risks)} risques ; {len(expired)} expiré(s).")
+        for number, ids in match_risks(paths, risks).items():
+            print(f"Lien documentaire chemin #{number} : {', '.join(ids)}")
+        if expired:
+            print("Risques expirés : " + ', '.join(r['id'] for r in expired))
+        print("Les liens du registre ne neutralisent pas le seuil de blocage.")
+
     if args.report:
         from .report import render
         render(args.plan, args.report)
@@ -52,6 +70,9 @@ def main(argv=None):
     print()
     print("Résumé : " + ", ".join(
         f"{lvl} {sum(1 for p in paths if p.level == lvl)}" for lvl in reversed(LEVELS)))
+    if expired:
+        print("ECHEC : au moins un risque du registre est expiré.")
+        return 1
     if blocking:
         print(f"ECHEC : {len(blocking)} chemin(s) de niveau {args.fail_on} ou plus.")
         return 1

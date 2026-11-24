@@ -1,0 +1,160 @@
+{
+  "tests": {
+    "code": 0,
+    "stdout": "........................................................................ [ 62%]\n............................................                             [100%]\n116 passed in 1.44s\n",
+    "stderr": ""
+  },
+  "registre": {
+    "code": 0,
+    "stdout": "4 risques ; contrôle au 2026-11-17\nRISK-001 : expiration 2026-12-31\nRISK-002 : expiration 2026-12-31\nRISK-003 : expiration 2026-12-31\nRISK-004 : expiration 2026-12-31\nAucun risque expiré à cette date. Le contrôle des dates ne remplace pas la décision d'acceptation.\n",
+    "stderr": ""
+  },
+  "registre_expire_rejeu": {
+    "code": 1,
+    "stdout": "4 risques ; contrôle au 2027-01-01\nRISK-001 : expiration 2026-12-31\nRISK-002 : expiration 2026-12-31\nRISK-003 : expiration 2026-12-31\nRISK-004 : expiration 2026-12-31\nEXPIRE : RISK-001, RISK-002, RISK-003, RISK-004\n",
+    "stderr": ""
+  },
+  "cli_hardened_internet": {
+    "code": 0,
+    "stdout": "Aucun chemin d'attaque trouvé.\nRegistre : 4 risques ; 0 expiré(s).\nLes liens du registre ne neutralisent pas le seuil de blocage.\n\nRésumé : CRITICAL 0, HIGH 0, MEDIUM 0, LOW 0\nOK : aucun chemin de niveau CRITICAL ou plus.\n",
+    "stderr": ""
+  },
+  "cli_hardened_all": {
+    "code": 1,
+    "stdout": "#1 [CRITICAL 70/100] identity:azurerm_linux_virtual_machine.app -> azurerm_key_vault.kv (1 saut(s), privilege 7)\n   1. identity:azurerm_linux_virtual_machine.app --can_read_secrets--> azurerm_key_vault.kv  [T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores]\nRegistre : 4 risques ; 0 expiré(s).\nLien documentaire chemin #1 : RISK-003\nLes liens du registre ne neutralisent pas le seuil de blocage.\n\nRésumé : CRITICAL 1, HIGH 0, MEDIUM 0, LOW 0\nECHEC : 1 chemin(s) de niveau CRITICAL ou plus.\n",
+    "stderr": ""
+  },
+  "comparison": {
+    "code": 0,
+    "stdout": "# Comparaison des outils\n\nLes contrôles et les chemins sont des unités différentes. Aucun total inter-outils n’est calculé.\n\n| Outil | Unité | Vulnérable | Durci |\n|---|---|---|---|\n| checkov | contrôles échoués | 21 | 19 |\n| prowler | constats FAIL | 17 | Non mesuré |\n| azpathguard | chemins | 7 | 1 |\n\n## Gravité des échecs\n\n| Outil / état | Critical | High | Medium | Low | Info | Non renseignée |\n|---|---|---|---|---|---|---|\n| checkov / vulnerable | 0 | 0 | 0 | 0 | 0 | 21 |\n| prowler / vulnerable | 0 | 8 | 8 | 1 | 0 | 0 |\n| checkov / hardened | 0 | 0 | 0 | 0 | 0 | 19 |\n\n## Contrôles Checkov retirés des échecs\n\n- CKV_AZURE_10 sur azurerm_network_security_group.nsg_web\n- CKV_AZURE_34 sur azurerm_storage_container.sensitive\n\nNouveaux échecs : 0. La comparaison suppose le même périmètre Terraform.\n\n## Limites\n\n- Aucun scan Prowler durci n’est déduit des données du plan.\n- La sévérité absente n’est pas une sévérité Info.\n- Les liens entre constats et chemins doivent être analysés dans le contexte du lab.\n- La disparition d’un chemin vaut dans les limites du modèle, sans preuve de sécurité exhaustive.\n\n",
+    "stderr": ""
+  },
+  "prowler": {
+    "source_date": "2026-11-06",
+    "records": 85,
+    "distinct_check_ids": 62,
+    "statuses": {
+      "FAIL": 67,
+      "PASS": 18
+    },
+    "failed_severities": {
+      "Low": 2,
+      "High": 37,
+      "Medium": 28
+    },
+    "source_sha256": "147366ccbaceee2e7a400b3d6a2a2989b61f7ebb62e02a16893b3f5a8a0e1a34",
+    "scopes": {
+      "abonnement": {
+        "total": 29,
+        "statuses": {
+          "FAIL": 27,
+          "PASS": 2
+        },
+        "failed_severities": {
+          "Low": 1,
+          "High": 17,
+          "Medium": 9
+        }
+      },
+      "tenant_nonclasse": {
+        "total": 3,
+        "statuses": {
+          "FAIL": 3
+        },
+        "failed_severities": {
+          "Medium": 1,
+          "High": 2
+        }
+      },
+      "lab": {
+        "total": 33,
+        "statuses": {
+          "PASS": 16,
+          "FAIL": 17
+        },
+        "failed_severities": {
+          "High": 8,
+          "Medium": 8,
+          "Low": 1
+        }
+      },
+      "autres_groupes": {
+        "total": 20,
+        "statuses": {
+          "FAIL": 20
+        },
+        "failed_severities": {
+          "High": 10,
+          "Medium": 10
+        }
+      }
+    }
+  },
+  "trace": {
+    "rows": 91,
+    "actors": {
+      "compte-projet": 89,
+      "identite-1": 2
+    },
+    "first_utc": "2026-11-05T00:21:30",
+    "last_utc": "2026-11-07T16:31:46",
+    "events_589": "Déclaré dans le chapitre ; non reproductible depuis le brut de 50 événements fourni"
+  },
+  "coverage": [
+    {
+      "rule": "T1021_004",
+      "table": "Syslog",
+      "exists": true,
+      "record_count": 0,
+      "status": "VIDE",
+      "error": null
+    },
+    {
+      "rule": "T1078_004",
+      "table": "AzureActivity",
+      "exists": true,
+      "record_count": 77,
+      "status": "PRÉSENTE",
+      "error": null
+    },
+    {
+      "rule": "T1133",
+      "table": "AzureActivity",
+      "exists": true,
+      "record_count": 77,
+      "status": "PRÉSENTE",
+      "error": null
+    },
+    {
+      "rule": "T1530",
+      "table": "StorageBlobLogs",
+      "exists": true,
+      "record_count": 18,
+      "status": "PRÉSENTE",
+      "error": null
+    },
+    {
+      "rule": "T1552_005",
+      "table": "AADManagedIdentitySignInLogs",
+      "exists": true,
+      "record_count": 0,
+      "status": "VIDE",
+      "error": null
+    },
+    {
+      "rule": "T1555_006",
+      "table": "AzureDiagnostics",
+      "exists": true,
+      "record_count": 13,
+      "status": "PRÉSENTE",
+      "error": null
+    }
+  ],
+  "versions": {
+    "python": "3.12.4",
+    "networkx": "2.6.3",
+    "pytest": "9.2.0",
+    "PyYAML": "6.0.3",
+    "python-docx": "1.2.0"
+  }
+}

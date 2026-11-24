@@ -1,0 +1,35 @@
+# Registre declare valide par Omaima. Responsables, justifications et echeances conserves.
+# Les criteres path_* sont documentaires ; ils ne neutralisent pas le seuil CI.
+- id: RISK-001
+  risque: Le port SSH (22) est exposé à Internet sur la VM vm-web via le NSG nsg-web
+  justification: Nécessaire pour les tests du lab vulnérable (phase d'audit)
+  responsable: Fatimazahra
+  expiration: '2026-12-31'
+  path_entry: internet
+  path_steps: exposes
+- id: RISK-002
+  risque: Le compte de stockage stazpg1eb65r autorise l'accès public aux blobs (allowBlobPublicAccess
+    à True) et son accès réseau public est ouvert
+  justification: Lab volontairement vulnérable pour démontrer le chemin d'attaque
+    T1530 (Internet vers le compte de stockage, chemin n°1 d'AzPathGuard)
+  responsable: Fatimazahra
+  expiration: '2026-12-31'
+  path_entry: internet
+  path_steps: public_access
+  path_target: azurerm_storage_account.data
+- id: RISK-003
+  risque: Le Key Vault kv-azpg-1eb65r n'utilise pas Azure RBAC, n'a pas d'endpoint
+    privé et n'est pas protégé contre la purge
+  justification: Lab vulnérable pour démontrer le chemin d'attaque T1555.006
+  responsable: Fatimazahra
+  expiration: '2026-12-31'
+  path_target: azurerm_key_vault.kv
+- id: RISK-004
+  risque: L'identité managée de vm-app a le rôle Contributor sur le groupe de ressources
+    rg-azpathguard-lab (chemins AzPathGuard n°5 et n°6)
+  justification: Lab vulnérable pour démontrer l'escalade de privilèges par identité
+    (T1078.004) ; l'accès à l'identité par l'API de métadonnées (T1552.005) est le
+    saut précédent
+  responsable: Fatimazahra
+  expiration: '2026-12-31'
+  path_steps: has_role

@@ -1,0 +1,8 @@
+union
+(Syslog | where TimeGenerated >= ago(24h) | summarize Lignes=count(), Dernier=max(TimeGenerated) | extend Table="Syslog"),
+(AADManagedIdentitySignInLogs | where TimeGenerated >= ago(24h) | summarize Lignes=count(), Dernier=max(TimeGenerated) | extend Table="AADManagedIdentitySignInLogs"),
+(AzureActivity | where TimeGenerated >= ago(24h) | summarize Lignes=count(), Dernier=max(TimeGenerated) | extend Table="AzureActivity"),
+(StorageBlobLogs | where TimeGenerated >= ago(24h) | summarize Lignes=count(), Dernier=max(TimeGenerated) | extend Table="StorageBlobLogs"),
+(AzureDiagnostics | where TimeGenerated >= ago(24h) | summarize Lignes=count(), Dernier=max(TimeGenerated) | extend Table="AzureDiagnostics")
+| project Table, Lignes, Dernier
+| order by Table asc

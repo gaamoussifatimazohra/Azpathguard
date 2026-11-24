@@ -1,0 +1,20 @@
+python audit/scripts/compare_prowler.py
+Entrées OCSF locales · Prowler 5.48.0
+
+# Prowler: comparaison sur le mÛme laboratoire
+
+| ╔tat | RÚsultats rattachÚs au lab | PASS | FAIL |
+|---|---:|---:|---:|
+| Initial historique | 32 | 15 | 17 |
+| AprÞs durcissement | 33 | 17 | 16 |
+
+Paires contr¶le/ressource communes : 32.
+Uniquement avant : 0 ; uniquement aprÞs : 1.
+
+| Transition sur les paires communes | Nombre |
+|---|---:|
+| FAIL->FAIL | 15 |
+| FAIL->PASS | 2 |
+| PASS->PASS | 15 |
+
+## DÚtail pseudonymisÚ
