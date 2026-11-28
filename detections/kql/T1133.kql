@@ -1,0 +1,16 @@
+// AzPathGuard T1133 - Port d'administration ouvert à Internet sur un NSG
+let ouvertures = AzureActivity
+| where TimeGenerated > ago(1h)
+| where OperationNameValue in~ ("MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/WRITE", "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE")
+| where ActivityStatusValue =~ "Start"
+| where ResourceGroup =~ "rg-azpathguard-lab"
+| extend Req = tostring(parse_json(Properties).requestbody)
+| where Req matches regex @'sourceAddressPrefix"\s*:\s*"(\*|Internet|0\.0\.0\.0/0)"'
+| where Req matches regex @'destinationPortRange"\s*:\s*"(22|\*)"';
+let reussites = AzureActivity
+| where TimeGenerated > ago(1h)
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| distinct CorrelationId;
+ouvertures
+| join kind=inner reussites on CorrelationId
+| project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, ResourceGroup, _ResourceId

@@ -1,0 +1,8 @@
+// AzPathGuard T1530 - Lecture anonyme du compte de stockage
+StorageBlobLogs
+| where TimeGenerated > ago(1h)
+| where AccountName in~ ("stazpg1eb65r")
+| where AuthenticationType =~ "Anonymous"
+| where OperationName in ("GetBlob", "ListBlobs")
+| where StatusText =~ "Success"
+| project TimeGenerated, AccountName, OperationName, CallerIpAddress, Uri

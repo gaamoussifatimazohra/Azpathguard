@@ -1,0 +1,2 @@
+#1 [CRITICAL 70/100] identity:azurerm_linux_virtual_machine.app -> azurerm_key_vault.kv (1 saut(s), privilege 7)
+   1. identity:azurerm_linux_virtual_machine.app --can_read_secrets--> azurerm_key_vault.kv  [T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores]

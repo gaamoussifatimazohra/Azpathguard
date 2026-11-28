@@ -1,0 +1,24 @@
+#1 [CRITICAL 80/100] internet -> azurerm_storage_account.data (1 saut(s), privilege 6)
+   1. internet --public_access (conteneur donnees-sensibles)--> azurerm_storage_account.data  [T1530 Data from Cloud Storage]
+#2 [CRITICAL 78/100] internet -> azurerm_storage_account.data (4 saut(s), privilege 8)
+   1. internet --exposes (ports [22])--> azurerm_linux_virtual_machine.vm  [T1133 External Remote Services]
+   2. azurerm_linux_virtual_machine.vm --has_identity--> identity:azurerm_linux_virtual_machine.vm  [T1552.005 Unsecured Credentials: Cloud Instance Metadata API]
+   3. identity:azurerm_linux_virtual_machine.vm --has_role (role Contributor)--> azurerm_resource_group.rg  [T1078.004 Valid Accounts: Cloud Accounts]
+   4. azurerm_resource_group.rg --contains--> azurerm_storage_account.data  [T1530 Data from Cloud Storage]
+#3 [CRITICAL 78/100] internet -> azurerm_key_vault.kv (4 saut(s), privilege 8)
+   1. internet --exposes (ports [22])--> azurerm_linux_virtual_machine.vm  [T1133 External Remote Services]
+   2. azurerm_linux_virtual_machine.vm --has_identity--> identity:azurerm_linux_virtual_machine.vm  [T1552.005 Unsecured Credentials: Cloud Instance Metadata API]
+   3. identity:azurerm_linux_virtual_machine.vm --has_role (role Contributor)--> azurerm_resource_group.rg  [T1078.004 Valid Accounts: Cloud Accounts]
+   4. azurerm_resource_group.rg --contains--> azurerm_key_vault.kv  [T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores]
+#4 [CRITICAL 77/100] internet -> azurerm_key_vault.kv (3 saut(s), privilege 7)
+   1. internet --exposes (ports [22])--> azurerm_linux_virtual_machine.vm  [T1133 External Remote Services]
+   2. azurerm_linux_virtual_machine.vm --has_identity--> identity:azurerm_linux_virtual_machine.vm  [T1552.005 Unsecured Credentials: Cloud Instance Metadata API]
+   3. identity:azurerm_linux_virtual_machine.vm --can_read_secrets--> azurerm_key_vault.kv  [T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores]
+#5 [CRITICAL 71/100] identity:azurerm_linux_virtual_machine.vm -> azurerm_storage_account.data (2 saut(s), privilege 8)
+   1. identity:azurerm_linux_virtual_machine.vm --has_role (role Contributor)--> azurerm_resource_group.rg  [T1078.004 Valid Accounts: Cloud Accounts]
+   2. azurerm_resource_group.rg --contains--> azurerm_storage_account.data  [T1530 Data from Cloud Storage]
+#6 [CRITICAL 71/100] identity:azurerm_linux_virtual_machine.vm -> azurerm_key_vault.kv (2 saut(s), privilege 8)
+   1. identity:azurerm_linux_virtual_machine.vm --has_role (role Contributor)--> azurerm_resource_group.rg  [T1078.004 Valid Accounts: Cloud Accounts]
+   2. azurerm_resource_group.rg --contains--> azurerm_key_vault.kv  [T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores]
+#7 [CRITICAL 70/100] identity:azurerm_linux_virtual_machine.vm -> azurerm_key_vault.kv (1 saut(s), privilege 7)
+   1. identity:azurerm_linux_virtual_machine.vm --can_read_secrets--> azurerm_key_vault.kv  [T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores]

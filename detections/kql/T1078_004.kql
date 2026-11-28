@@ -1,0 +1,14 @@
+// AzPathGuard T1078.004 - Identité de service qui agit pour la première fois sur le resource group
+let guid = @"^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$";
+let known_callers = AzureActivity
+    | where TimeGenerated between (ago(14d) .. ago(1h))
+    | where ResourceGroup =~ "rg-azpathguard-lab"
+    | where Caller matches regex guid
+    | distinct Caller;
+AzureActivity
+| where TimeGenerated > ago(1h)
+| where ResourceGroup =~ "rg-azpathguard-lab"
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| where Caller matches regex guid
+| where Caller !in (known_callers)
+| project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, ResourceGroup

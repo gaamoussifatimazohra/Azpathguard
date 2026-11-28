@@ -1,0 +1,9 @@
+// AzPathGuard T1021.004 - Connexion SSH latérale entre machines virtuelles
+Syslog
+| where TimeGenerated > ago(15m)
+| where Computer has_any ("vm-app")
+| where Facility in ("auth", "authpriv") and ProcessName == "sshd"
+| where SyslogMessage startswith "Accepted"
+| extend SrcIp = extract(@"from (\d{1,3}(?:\.\d{1,3}){3})", 1, SyslogMessage)
+| where ipv4_is_in_any_range(SrcIp, dynamic(["10.0.1.0/24"]))
+| project TimeGenerated, Computer, SrcIp, SyslogMessage

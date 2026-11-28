@@ -1,0 +1,33 @@
+digraph AzPathGuard {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  "internet" [fillcolor="#f4b6b6", label="internet
+(internet)", color="#d62728", penwidth=2];
+  "azurerm_resource_group.rg" [fillcolor="#e8e8e8", label="azurerm_resource_group.rg
+(resource_group)", color="#d62728", penwidth=2];
+  "azurerm_subnet.web" [fillcolor="#d6e4f5", label="azurerm_subnet.web
+(subnet)"];
+  "azurerm_network_security_group.nsg_web" [fillcolor="#fbe8b0", label="azurerm_network_security_group.nsg_web
+(nsg)"];
+  "azurerm_linux_virtual_machine.vm" [fillcolor="#c9e7c9", label="azurerm_linux_virtual_machine.vm
+(vm)", color="#d62728", penwidth=2];
+  "azurerm_storage_account.data" [fillcolor="#ffd9b3", label="azurerm_storage_account.data
+(storage)", peripheries=2, color="#d62728", penwidth=2];
+  "azurerm_key_vault.kv" [fillcolor="#ffd9b3", label="azurerm_key_vault.kv
+(keyvault)", peripheries=2, color="#d62728", penwidth=2];
+  "identity:azurerm_linux_virtual_machine.vm" [fillcolor="#e3d1f0", label="identity:azurerm_linux_virtual_machine.vm
+(identity)", color="#d62728", penwidth=2];
+  "internet" -> "azurerm_linux_virtual_machine.vm" [label="exposes\nT1133", color="#d62728", fontcolor="#d62728", penwidth=2.5];
+  "internet" -> "azurerm_storage_account.data" [label="public_access\nT1530", color="#d62728", fontcolor="#d62728", penwidth=2.5];
+  "azurerm_resource_group.rg" -> "azurerm_subnet.web" [label="contains", color="#999999", fontcolor="#999999", style=dashed];
+  "azurerm_resource_group.rg" -> "azurerm_network_security_group.nsg_web" [label="contains", color="#999999", fontcolor="#999999", style=dashed];
+  "azurerm_resource_group.rg" -> "azurerm_linux_virtual_machine.vm" [label="contains", color="#999999", fontcolor="#999999", style=dashed];
+  "azurerm_resource_group.rg" -> "azurerm_storage_account.data" [label="contains\nT1530", color="#d62728", fontcolor="#d62728", penwidth=2.5];
+  "azurerm_resource_group.rg" -> "azurerm_key_vault.kv" [label="contains\nT1555.006", color="#d62728", fontcolor="#d62728", penwidth=2.5];
+  "azurerm_subnet.web" -> "azurerm_network_security_group.nsg_web" [label="protected_by", color="#999999", fontcolor="#999999", style=dashed];
+  "azurerm_linux_virtual_machine.vm" -> "azurerm_subnet.web" [label="in_subnet", color="#999999", fontcolor="#999999", style=dashed];
+  "azurerm_linux_virtual_machine.vm" -> "identity:azurerm_linux_virtual_machine.vm" [label="has_identity\nT1552.005", color="#d62728", fontcolor="#d62728", penwidth=2.5];
+  "identity:azurerm_linux_virtual_machine.vm" -> "azurerm_resource_group.rg" [label="has_role\nT1078.004", color="#d62728", fontcolor="#d62728", penwidth=2.5];
+  "identity:azurerm_linux_virtual_machine.vm" -> "azurerm_key_vault.kv" [label="can_read_secrets\nT1555.006", color="#d62728", fontcolor="#d62728", penwidth=2.5];
+}
